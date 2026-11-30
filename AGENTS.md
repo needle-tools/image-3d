@@ -11,6 +11,11 @@
   Explicit `draw()` retains its immediate pixel-readback contract.
 - Maintain one comparison page. Use short labels, transparent backgrounds and
   reversible controls. Do not add implementation explanations around controls.
+- Keep routine demo asset additions focused: convert the requested assets and
+  update the catalog. Optional codecs, additional variants, benchmarks and full
+  validation matrices require an explicit request or a relevant converter/runtime
+  change. Use focused checks; honor requests to skip tests. Preserving quality
+  thresholds does not require running every quality check for every asset addition.
 - Keep source-quality thresholds and the scalar oracle intact. Run browser/GPU
   tests one at a time. Do not edit source while a browser run is active.
 - Commit focused changes on main. Keep local investigation notes, paths and

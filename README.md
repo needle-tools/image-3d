@@ -205,7 +205,11 @@ Open the printed URL to rotate the included models and try different lighting an
 
 ## Development and reference
 
-Run `npm test` for the automated checks. Browser tests require Chrome and run sequentially.
+Run `npm test` for the automated checks. New Node tests in `tests/*.test.mjs`
+are picked up automatically. Browser tests require Chrome and run sequentially.
+Use `npm run test:native` for native WebGPU and `npm run test:release` for
+package checks. The browser lighting-reset regression runs separately with
+`npm run test:environment-rotation` while its WebGPU failure is investigated.
 
 - [Runtime API and capture format](docs/format.md)
 - [Rendering measurements](docs/measurements.md)
