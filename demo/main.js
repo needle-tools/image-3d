@@ -143,7 +143,16 @@ async function update(){
   viewer.removeAttribute('src');turntable.removeAttribute('src');
   const tag=isWebp?'img-turntable':'img-3d';if(tiles[0]?.localName!==tag){grid.replaceChildren();tiles=[];}
   if(!tiles.length)for(let i=0;i<120;i++){const {model}=gridModels[i%gridModels.length];const card=document.createElement('figure'),tile=document.createElement(tag),caption=document.createElement('figcaption');tile.setAttribute('aria-label',model.label);tile.dataset.model=model.id;tile.dataset.instance=String(i);caption.textContent=model.label;card.title=model.label;card.append(tile,caption);tiles.push(tile);grid.append(card);}
-  for(const [index,tile]of tiles.entries()){const initial=gridModels[index%gridModels.length].variant.image;if(initial){tile.width=initial.width;tile.height=initial.height;}if(!isWebp){setFraming(tile);tile.lighting=liveLighting;tile.srcset=resolution.value==='auto'?sources(gridModels[index%gridModels.length].model,v.id).map(c=>c.src+' '+c.width+'w').join(', '):'';}const variant=gridModels[index%gridModels.length].variant,src=variant.image?.src??variant.src;if(tile.src!==src)tile.src=src;}
+  for(const [index,tile]of tiles.entries()){
+   const {model,variant}=gridModels[index%gridModels.length],card=tile.parentElement;
+   tile.dataset.model=model.id;
+   tile.setAttribute('aria-label',model.label);
+   card.title=model.label;
+   card.querySelector('figcaption').textContent=model.label;
+   const initial=variant.image;if(initial){tile.width=initial.width;tile.height=initial.height;}
+   if(!isWebp){setFraming(tile);tile.lighting=liveLighting;tile.srcset=resolution.value==='auto'?sources(model,v.id).map(c=>c.src+' '+c.width+'w').join(', '):'';}
+   const src=variant.image?.src??variant.src;if(tile.src!==src)tile.src=src;
+  }
  }else{
   grid.replaceChildren();tiles=[];const other=isWebp?viewer:turntable;other.removeAttribute('src');if(!useNative){if(!isWebp){el.width=v.image.width;el.height=v.image.height;}if(!isWebp)el.srcset=resolution.value==='auto'?sources(m,v.id).map(c=>c.src+' '+c.width+'w').join(', '):'';const src=v.image?.src??v.src;if(el.src!==src)el.src=src;}
   if(compare){referenceViewer.yaw=el.yaw;const src=r.variants.find(v=>v.id==='webp').src;if(referenceViewer.src!==src)referenceViewer.src=src;else referenceViewer.draw();}

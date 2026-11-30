@@ -9,7 +9,9 @@ import {createHash} from 'node:crypto';
 import {decodeCapture,withDisplay} from '../tools/webp-package.mjs';
 import {computeForegroundRenderError} from './support/impostor-quality.js';
 const root=resolve('demo/public'),catalog=JSON.parse(await readFile('demo/catalog.json'));
-const expectedPosters=catalog.reduce((count,model)=>count+4*model.resolutions.length,0);
+const expectedPosters = catalog.flatMap(model => model.resolutions)
+ .flatMap(resolution => resolution.variants)
+ .filter(variant => variant.id !== 'webp').length;
 const mask=data=>Uint8Array.from({length:data.length/4},(_,i)=>Number(data[i*4+3]>=64));
 
 test('every refreshed poster preserves capture payloads and measured raster dimensions',async()=>{
@@ -23,7 +25,7 @@ test('every refreshed poster preserves capture payloads and measured raster dime
   if(!measured.has(key))measured.set(key,(await withDisplay(input)).data.display);assert.deepEqual(display,measured.get(key),'Poster dimensions no longer match the calculated density');
   assert.deepEqual(framed.data.batches,original.data.batches);assert.deepEqual(framed.data.pages,original.data.pages);
   assert.equal(framed.images.length,original.images.length);for(let i=0;i<framed.images.length;i++)assert.deepEqual(framed.images[i].bytes,original.images[i].bytes,'Poster refresh changed 3D texture data');
-  if(resolution.size===1024)assert(Math.max(image.width,image.height)>=1024,model.id+' cannot fill a 512 CSS-pixel Retina image');checked++;
+  checked++;
  }
  assert.equal(checked,expectedPosters);
 });

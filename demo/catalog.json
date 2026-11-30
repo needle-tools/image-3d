@@ -3179,5 +3179,716 @@
         ]
       }
     ]
+  },
+  {
+    "id": "coconut-palm",
+    "label": "Coconut Palm",
+    "resolutions": [
+      {
+        "size": 512,
+        "sourceSize": 2048,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "coconut-palm-512-i3d/live.i3d",
+            "assetBytes": 588598,
+            "runtimeGzip": 47241,
+            "totalGzip": 636270,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 4807253,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "coconut-palm-512-i3d/live.webp",
+              "width": 480,
+              "height": 556,
+              "effectiveWidth": 480,
+              "bytes": 619326,
+              "posterBytes": 30720
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "coconut-palm-512-i3d/baked.i3d",
+            "assetBytes": 365506,
+            "runtimeGzip": 47241,
+            "totalGzip": 413181,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 3234388,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "coconut-palm-512-i3d/baked.webp",
+              "width": 480,
+              "height": 556,
+              "effectiveWidth": 480,
+              "bytes": 392196,
+              "posterBytes": 26682
+            }
+          }
+        ]
+      },
+      {
+        "size": 1024,
+        "sourceSize": 2048,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "coconut-palm-1024-i3d/live.i3d",
+            "assetBytes": 2278967,
+            "runtimeGzip": 47241,
+            "totalGzip": 2326639,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 19225173,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "coconut-palm-1024-i3d/live.webp",
+              "width": 992,
+              "height": 1136,
+              "effectiveWidth": 992,
+              "bytes": 2384578,
+              "posterBytes": 105602
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "coconut-palm-1024-i3d/baked.i3d",
+            "assetBytes": 1399378,
+            "runtimeGzip": 47241,
+            "totalGzip": 1447053,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 12933716,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "coconut-palm-1024-i3d/baked.webp",
+              "width": 992,
+              "height": 1136,
+              "effectiveWidth": 992,
+              "bytes": 1494968,
+              "posterBytes": 95582
+            }
+          }
+        ]
+      },
+      {
+        "size": 2048,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "coconut-palm-2048-i3d/live.i3d",
+            "assetBytes": 8318162,
+            "runtimeGzip": 47241,
+            "totalGzip": 8365834,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 76896852,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "coconut-palm-2048-i3d/live.webp",
+              "width": 2112,
+              "height": 2352,
+              "effectiveWidth": 2112,
+              "bytes": 8689194,
+              "posterBytes": 371024
+            }
+          },
+          {
+            "id": "pbr-xuastc",
+            "name": "Live light – XUASTC",
+            "src": "coconut-palm-2048-i3d/live-xuastc.i3d",
+            "assetBytes": 7193451,
+            "runtimeGzip": 195279,
+            "totalGzip": 7389166,
+            "codec": "xuastc",
+            "quality": 100,
+            "codecPsnr": 42.459954088993626,
+            "block": "4x4",
+            "textureBytes": 64313940,
+            "textureFormat": "astc",
+            "image": {
+              "src": "coconut-palm-2048-i3d/live-xuastc.webp",
+              "width": 2112,
+              "height": 2352,
+              "effectiveWidth": 2112,
+              "bytes": 7565074,
+              "posterBytes": 371614
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "coconut-palm-2048-i3d/baked.i3d",
+            "assetBytes": 2233765,
+            "runtimeGzip": 47241,
+            "totalGzip": 2281440,
+            "codec": "avif",
+            "quality": 95,
+            "codecPsnr": 42.09079703848394,
+            "textureBytes": 51731028,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "coconut-palm-2048-i3d/baked.webp",
+              "width": 2112,
+              "height": 2352,
+              "effectiveWidth": 2112,
+              "bytes": 2587562,
+              "posterBytes": 353788
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "island-tree",
+    "label": "Island Tree",
+    "resolutions": [
+      {
+        "size": 512,
+        "sourceSize": 2048,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "island-tree-512-i3d/live.i3d",
+            "assetBytes": 879140,
+            "runtimeGzip": 47241,
+            "totalGzip": 926815,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 4809173,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "island-tree-512-i3d/live.webp",
+              "width": 404,
+              "height": 280,
+              "effectiveWidth": 404,
+              "bytes": 922730,
+              "posterBytes": 43582
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "island-tree-512-i3d/baked.i3d",
+            "assetBytes": 527943,
+            "runtimeGzip": 47241,
+            "totalGzip": 575618,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 3236308,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "island-tree-512-i3d/baked.webp",
+              "width": 404,
+              "height": 280,
+              "effectiveWidth": 404,
+              "bytes": 569770,
+              "posterBytes": 41818
+            }
+          }
+        ]
+      },
+      {
+        "size": 1024,
+        "sourceSize": 2048,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "island-tree-1024-i3d/live.i3d",
+            "assetBytes": 3379464,
+            "runtimeGzip": 47241,
+            "totalGzip": 3427139,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 19227093,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "island-tree-1024-i3d/live.webp",
+              "width": 840,
+              "height": 584,
+              "effectiveWidth": 840,
+              "bytes": 3540544,
+              "posterBytes": 161072
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "island-tree-1024-i3d/baked.i3d",
+            "assetBytes": 2018305,
+            "runtimeGzip": 47241,
+            "totalGzip": 2065980,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 12935636,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "island-tree-1024-i3d/baked.webp",
+              "width": 840,
+              "height": 584,
+              "effectiveWidth": 840,
+              "bytes": 2172210,
+              "posterBytes": 153896
+            }
+          }
+        ]
+      },
+      {
+        "size": 2048,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "island-tree-2048-i3d/live.i3d",
+            "assetBytes": 14817945,
+            "runtimeGzip": 47241,
+            "totalGzip": 14865620,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 76898772,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "island-tree-2048-i3d/live.webp",
+              "width": 1764,
+              "height": 1216,
+              "effectiveWidth": 1764,
+              "bytes": 15122966,
+              "posterBytes": 305012
+            }
+          },
+          {
+            "id": "pbr-xuastc",
+            "name": "Live light – XUASTC",
+            "src": "island-tree-2048-i3d/live-xuastc.i3d",
+            "assetBytes": 12803864,
+            "runtimeGzip": 195279,
+            "totalGzip": 12999579,
+            "codec": "xuastc",
+            "quality": 100,
+            "codecPsnr": 41.70548247151341,
+            "block": "4x4",
+            "textureBytes": 64315860,
+            "textureFormat": "astc",
+            "image": {
+              "src": "island-tree-2048-i3d/live-xuastc.webp",
+              "width": 1764,
+              "height": 1216,
+              "effectiveWidth": 1764,
+              "bytes": 13108160,
+              "posterBytes": 304288
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "island-tree-2048-i3d/baked.i3d",
+            "assetBytes": 6528476,
+            "runtimeGzip": 47241,
+            "totalGzip": 6576151,
+            "codec": "jpeg",
+            "quality": 99,
+            "codecPsnr": 45.329433222086365,
+            "textureBytes": 51732948,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "island-tree-2048-i3d/baked.webp",
+              "width": 1764,
+              "height": 1216,
+              "effectiveWidth": 1764,
+              "bytes": 6842700,
+              "posterBytes": 314216
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tree-3",
+    "label": "Tree 3",
+    "resolutions": [
+      {
+        "size": 512,
+        "sourceSize": 1024,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "tree-3-512-i3d/live.i3d",
+            "assetBytes": 677665,
+            "runtimeGzip": 47241,
+            "totalGzip": 725338,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 4807253,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-3-512-i3d/live.webp",
+              "width": 348,
+              "height": 464,
+              "effectiveWidth": 348,
+              "bytes": 705820,
+              "posterBytes": 28146
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "tree-3-512-i3d/baked.i3d",
+            "assetBytes": 434500,
+            "runtimeGzip": 47241,
+            "totalGzip": 482175,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 3234388,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-3-512-i3d/baked.webp",
+              "width": 348,
+              "height": 464,
+              "effectiveWidth": 348,
+              "bytes": 460374,
+              "posterBytes": 25866
+            }
+          }
+        ]
+      },
+      {
+        "size": 1024,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "tree-3-1024-i3d/live.i3d",
+            "assetBytes": 2860675,
+            "runtimeGzip": 47241,
+            "totalGzip": 2908348,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 19225172,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-3-1024-i3d/live.webp",
+              "width": 724,
+              "height": 956,
+              "effectiveWidth": 724,
+              "bytes": 2962580,
+              "posterBytes": 101896
+            }
+          },
+          {
+            "id": "pbr-xuastc",
+            "name": "Live light – XUASTC",
+            "src": "tree-3-1024-i3d/live-xuastc.i3d",
+            "assetBytes": 2478038,
+            "runtimeGzip": 195279,
+            "totalGzip": 2673753,
+            "codec": "xuastc",
+            "quality": 100,
+            "codecPsnr": 43.506501001683446,
+            "block": "4x4",
+            "textureBytes": 16079444,
+            "textureFormat": "astc",
+            "image": {
+              "src": "tree-3-1024-i3d/live-xuastc.webp",
+              "width": 724,
+              "height": 956,
+              "effectiveWidth": 724,
+              "bytes": 2580634,
+              "posterBytes": 102588
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "tree-3-1024-i3d/baked.i3d",
+            "assetBytes": 1385631,
+            "runtimeGzip": 47241,
+            "totalGzip": 1433306,
+            "codec": "jpeg",
+            "quality": 99,
+            "codecPsnr": 45.13163799783346,
+            "textureBytes": 12933716,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-3-1024-i3d/baked.webp",
+              "width": 724,
+              "height": 956,
+              "effectiveWidth": 724,
+              "bytes": 1485534,
+              "posterBytes": 99894
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tree-4",
+    "label": "Tree 4",
+    "resolutions": [
+      {
+        "size": 512,
+        "sourceSize": 1024,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "tree-4-512-i3d/live.i3d",
+            "assetBytes": 754113,
+            "runtimeGzip": 47241,
+            "totalGzip": 801785,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 4809493,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-4-512-i3d/live.webp",
+              "width": 364,
+              "height": 396,
+              "effectiveWidth": 364,
+              "bytes": 780496,
+              "posterBytes": 26374
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "tree-4-512-i3d/baked.i3d",
+            "assetBytes": 480416,
+            "runtimeGzip": 47241,
+            "totalGzip": 528090,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 3236628,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-4-512-i3d/baked.webp",
+              "width": 364,
+              "height": 396,
+              "effectiveWidth": 364,
+              "bytes": 504584,
+              "posterBytes": 24160
+            }
+          }
+        ]
+      },
+      {
+        "size": 1024,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "tree-4-1024-i3d/live.i3d",
+            "assetBytes": 3298386,
+            "runtimeGzip": 47241,
+            "totalGzip": 3346058,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 19227412,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-4-1024-i3d/live.webp",
+              "width": 760,
+              "height": 828,
+              "effectiveWidth": 760,
+              "bytes": 3391702,
+              "posterBytes": 93308
+            }
+          },
+          {
+            "id": "pbr-xuastc",
+            "name": "Live light – XUASTC",
+            "src": "tree-4-1024-i3d/live-xuastc.i3d",
+            "assetBytes": 2882044,
+            "runtimeGzip": 195279,
+            "totalGzip": 3077759,
+            "codec": "xuastc",
+            "quality": 100,
+            "codecPsnr": 44.01010669885813,
+            "block": "4x4",
+            "textureBytes": 16081684,
+            "textureFormat": "astc",
+            "image": {
+              "src": "tree-4-1024-i3d/live-xuastc.webp",
+              "width": 760,
+              "height": 828,
+              "effectiveWidth": 760,
+              "bytes": 2975438,
+              "posterBytes": 93386
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "tree-4-1024-i3d/baked.i3d",
+            "assetBytes": 1118905,
+            "runtimeGzip": 47241,
+            "totalGzip": 1166579,
+            "codec": "avif",
+            "quality": 95,
+            "codecPsnr": 42.27124953947137,
+            "textureBytes": 12935956,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-4-1024-i3d/baked.webp",
+              "width": 760,
+              "height": 828,
+              "effectiveWidth": 760,
+              "bytes": 1212426,
+              "posterBytes": 93512
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tree-5",
+    "label": "Tree 5",
+    "resolutions": [
+      {
+        "size": 512,
+        "sourceSize": 1024,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "tree-5-512-i3d/live.i3d",
+            "assetBytes": 538326,
+            "runtimeGzip": 47241,
+            "totalGzip": 585998,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 4807253,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-5-512-i3d/live.webp",
+              "width": 300,
+              "height": 520,
+              "effectiveWidth": 300,
+              "bytes": 565296,
+              "posterBytes": 26962
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "tree-5-512-i3d/baked.i3d",
+            "assetBytes": 350888,
+            "runtimeGzip": 47241,
+            "totalGzip": 398558,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 3234388,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-5-512-i3d/baked.webp",
+              "width": 300,
+              "height": 520,
+              "effectiveWidth": 300,
+              "bytes": 373848,
+              "posterBytes": 22952
+            }
+          }
+        ]
+      },
+      {
+        "size": 1024,
+        "variants": [
+          {
+            "id": "pbr",
+            "name": "Live light",
+            "src": "tree-5-1024-i3d/live.i3d",
+            "assetBytes": 2424346,
+            "runtimeGzip": 47241,
+            "totalGzip": 2472018,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 19225172,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-5-1024-i3d/live.webp",
+              "width": 640,
+              "height": 1116,
+              "effectiveWidth": 640,
+              "bytes": 2520868,
+              "posterBytes": 96514
+            }
+          },
+          {
+            "id": "pbr-xuastc",
+            "name": "Live light – XUASTC",
+            "src": "tree-5-1024-i3d/live-xuastc.i3d",
+            "assetBytes": 2106003,
+            "runtimeGzip": 195279,
+            "totalGzip": 2301718,
+            "codec": "xuastc",
+            "quality": 100,
+            "codecPsnr": 48.43327215494707,
+            "block": "4x4",
+            "textureBytes": 16079444,
+            "textureFormat": "astc",
+            "image": {
+              "src": "tree-5-1024-i3d/live-xuastc.webp",
+              "width": 640,
+              "height": 1116,
+              "effectiveWidth": 640,
+              "bytes": 2202630,
+              "posterBytes": 96618
+            }
+          },
+          {
+            "id": "baked",
+            "name": "Baked studio",
+            "src": "tree-5-1024-i3d/baked.i3d",
+            "assetBytes": 1244842,
+            "runtimeGzip": 47241,
+            "totalGzip": 1292512,
+            "codec": "png",
+            "quality": 100,
+            "codecPsnr": 99,
+            "textureBytes": 12933716,
+            "textureFormat": "rgba",
+            "image": {
+              "src": "tree-5-1024-i3d/baked.webp",
+              "width": 640,
+              "height": 1116,
+              "effectiveWidth": 640,
+              "bytes": 1336144,
+              "posterBytes": 91294
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

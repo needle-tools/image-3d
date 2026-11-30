@@ -199,6 +199,56 @@
           "sha256": "b8a0cab9c7944ffa82103b61bf42642162a157049d0012d1a3c97ea706c9e9c1"
         }
       }
+    },
+    {
+      "id": "coconut-palm",
+      "label": "Coconut Palm",
+      "captures": {
+        "2048": {
+          "file": "tests/fixtures/captures/coconut-palm-2048.glb",
+          "sha256": "78115f24cacdb1813b30c00579ea7f79e6ec8ffc0e5c48f1558e5611195e8b40"
+        }
+      }
+    },
+    {
+      "id": "island-tree",
+      "label": "Island Tree",
+      "captures": {
+        "2048": {
+          "file": "tests/fixtures/captures/island-tree-2048.glb",
+          "sha256": "1be60c37fe263b449f50b90c47a441b205dca596caebe923924f65cbc687c9e6"
+        }
+      }
+    },
+    {
+      "id": "tree-3",
+      "label": "Tree 3",
+      "captures": {
+        "1024": {
+          "file": "tests/fixtures/captures/tree-3-1024.glb",
+          "sha256": "9b49fed78aa7d02c1a6e8c9b2f42c4d0a26d5b52da23cebedc6676a7b6b5a34a"
+        }
+      }
+    },
+    {
+      "id": "tree-4",
+      "label": "Tree 4",
+      "captures": {
+        "1024": {
+          "file": "tests/fixtures/captures/tree-4-1024.glb",
+          "sha256": "bb7e3d6c4e2ade481527396385b6ff67bddcaff79cfad925d9e650abae8ef7ff"
+        }
+      }
+    },
+    {
+      "id": "tree-5",
+      "label": "Tree 5",
+      "captures": {
+        "1024": {
+          "file": "tests/fixtures/captures/tree-5-1024.glb",
+          "sha256": "0e5fa6ea1b7ab408e2b20a8b5009f90499b8ef1d14c2737486065c5d23533c1c"
+        }
+      }
     }
   ]
 }

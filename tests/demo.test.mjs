@@ -45,7 +45,7 @@ test('one comparison page switches models, resolutions, appearance, references a
   const catalog=JSON.parse(await readFile(resolve(root,'comparison.json'),'utf8'));
   const viewerBytes=gzipSync(await readFile('dist/img-3d.js')).length;
   assert(catalog.every(m=>m.resolutions.every(r=>r.variants.filter(v=>v.id!=='webp'&&!v.id.endsWith('xuastc')).every(v=>v.runtimeGzip===viewerBytes))),'Comparison uses an outdated viewer size');
-  assert.deepEqual(catalog.map(m=>m.id).sort(),['anesthesia-machine','sneaker','surgical-robot','v8-engine','bike','boat','chess','decor','handbag','knight','motorcycle','motorhome','owl','watch'].sort());
+  assert.deepEqual(catalog.map(m=>m.id).sort(),['anesthesia-machine','sneaker','surgical-robot','v8-engine','bike','boat','chess','decor','handbag','knight','motorcycle','motorhome','owl','watch','coconut-palm','island-tree','tree-3','tree-4','tree-5'].sort());
   assert.deepEqual(catalog.find(m=>m.id==='handbag').resolutions.map(r=>r.size),[256,512,1024]);
   let count=0;
   for(const model of catalog)for(const resolution of model.resolutions)for(const variant of resolution.variants){
@@ -69,7 +69,7 @@ test('one comparison page switches models, resolutions, appearance, references a
     const before=await page.evaluate(()=>document.querySelector('#viewer').yaw),box=await page.locator('#viewer canvas').boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+30,box.y+box.height/2);await page.mouse.up();await page.waitForFunction(before=>Math.abs(document.querySelector('#viewer').yaw-before)>.1,before);assert.equal(await page.evaluate(()=>document.querySelector('#viewer').yaw===document.querySelector('#referenceViewer').frame*Math.PI/16),true,'Dragging the 3D pane did not match the WebP frame');assert.equal(await page.getByLabel('Reference',{exact:true}).isChecked(),true);assert.equal(await page.evaluate(()=>document.querySelector('#viewer').pitch),.2);
    }
   }
-  assert.equal(count,catalog.reduce((total,m)=>total+m.resolutions.reduce((n,r)=>n+4+Number(!!r.turntable),0),0));
+  assert.equal(count,catalog.reduce((total,m)=>total+m.resolutions.reduce((n,r)=>n+r.variants.length,0),0));
   await page.getByLabel('Model',{exact:true}).selectOption('owl');
   await page.getByLabel('Appearance',{exact:true}).selectOption('webp');
   await page.waitForFunction(()=>document.querySelector('#turntable').image?.complete&&document.querySelector('#turntable').src.includes('owl-'));
@@ -87,8 +87,11 @@ test('one comparison page switches models, resolutions, appearance, references a
    assert.equal(await page.getByLabel('Model',{exact:true}).isVisible(),false);assert.equal(await page.getByLabel('Item size',{exact:true}).isEnabled(),true);assert.equal(await page.getByLabel('Follow mouse',{exact:true}).isEnabled(),true);
    const actual=await page.locator('#grid '+tag).evaluateAll(tiles=>tiles.map(el=>({model:el.dataset.model,src:el.src})));
    const size=Number(await page.getByLabel('Resolution',{exact:true}).inputValue()),mode=await page.getByLabel('Appearance',{exact:true}).inputValue();
-   const available=catalog.filter(m=>m.resolutions.find(r=>r.size===size)?.variants.some(v=>v.id===mode));
-   assert.deepEqual(actual,Array.from({length:120},(_,i)=>{const m=available[i%available.length];const v=m.resolutions.find(r=>r.size===size).variants.find(v=>v.id===mode);return{model:m.id,src:v.image?.src??v.src};}));
+   const available=catalog.flatMap(m=>{
+    const r=m.resolutions.find(r=>r.size===size)??m.resolutions[0],v=r.variants.find(v=>v.id===mode);
+    return v?[{model:m.id,src:v.image?.src??v.src}]:[];
+   });
+   assert.deepEqual(actual,Array.from({length:120},(_,i)=>available[i%available.length]));
   };
   const follows=async(point,away=false,except=null)=>page.waitForFunction(({point,away,except})=>[...document.querySelectorAll('#grid img-3d,#grid img-turntable')].every(el=>{
    if(el.dataset.instance===except)return true;const r=el.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return true;
@@ -157,7 +160,9 @@ test('one comparison page switches models, resolutions, appearance, references a
   for(const point of [[350,210],[650,230]]){await page.mouse.move(...point);await follows(point);await page.evaluate(()=>Promise.all([...document.querySelectorAll('#grid img-3d')].map(el=>el.draw())));}
   assert.equal(await page.evaluate(()=>customElements.get('img-3d').statistics.decodes),uploads,'Mixed-model hover thrashed the GPU cache');
   const workingSet=await page.evaluate(()=>customElements.get('img-3d').statistics);assert(workingSet.activeTextureBytes>workingSet.gpuBytes,'Large visible working set did not exceed the inactive-cache limit');assert(workingSet.inactiveTextureBytes<=workingSet.gpuBytes);
-  await page.getByLabel('Resolution',{exact:true}).selectOption('512');await checkGridSources('img-3d');await page.waitForFunction(()=>[...document.querySelectorAll('#grid img-3d')].every(el=>{const r=el.getBoundingClientRect();return r.top>=innerHeight||r.bottom<=0||el.data?.pages[0].size===512;}));
+  await page.getByLabel('Resolution',{exact:true}).selectOption('512');await checkGridSources('img-3d');
+  const expectedSizes=Object.fromEntries(catalog.map(m=>[m.id,(m.resolutions.find(r=>r.size===512)??m.resolutions[0]).size]));
+  await page.waitForFunction(sizes=>[...document.querySelectorAll('#grid img-3d')].every(el=>{const r=el.getBoundingClientRect();return r.top>=innerHeight||r.bottom<=0||el.data?.pages[0].size===sizes[el.dataset.model];}),expectedSizes);
   await page.setViewportSize({width:390,height:700});assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'Narrow layout overflows horizontally');await page.screenshot({path:resolve(screenshots,'comparison-mobile.png')});
   await page.setViewportSize({width:700,height:600});
   await page.locator('#grid img-3d').last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('#grid figure:last-child img-3d')?.data);
