@@ -29,15 +29,16 @@ const vector = a => a.map(round);
 
 /** The source extension supplies texture roles explicitly. PBR fallback slots
  * are deliberately not used to guess where geometry or material data live.
- * @param {Uint8Array} input */
-export async function readBoxSource(input) {
+ * @param {Uint8Array} input
+ * @param {{restPose?:boolean,decodeAtlas?:(bytes:Uint8Array)=>Promise<{data:Uint8Array,width:number,height:number}>}} [options] */
+export async function readBoxSource(input, {restPose = false, decodeAtlas} = {}) {
   const io=new NodeIO().registerExtensions([...ALL_EXTENSIONS,NeedleBoxImpostorExtension]),json=await io.binaryToJSON(input),thumbnailIndex=Reflect.get(json.json.asset,'thumbnail');
   if(json.json.asset.version==='2.1'&&json.json.asset.minVersion==='2.0')json.json.asset.version='2.0';
   const doc=await io.readJSON(json);
   const thumbnailTexture=thumbnailIndex===undefined?null:doc.getRoot().listTextures()[thumbnailIndex];
   if(thumbnailIndex!==undefined&&(!Number.isInteger(thumbnailIndex)||thumbnailIndex<0||!thumbnailTexture?.getImage()))throw Error('Invalid glTF asset.thumbnail image index.');
   const thumbnail=thumbnailTexture?{bytes:Buffer.from(thumbnailTexture.getImage()),mime:thumbnailTexture.getMimeType()}:null;
-  if (doc.getRoot().listAnimations().length) throw Error('img-3d is a static experiment. Export a frozen pose before converting animated assets.');
+  if (!restPose && doc.getRoot().listAnimations().length) throw Error('img-3d is a static experiment. Export a frozen pose before converting animated assets.');
   const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0];
   if (!scene) throw Error('No source scene.');
   /** @type {{textures:import('@gltf-transform/core').Texture[],size:number}[]} */
@@ -89,13 +90,19 @@ export async function readBoxSource(input) {
   const pages=await Promise.all(captures.map(async page=>{
     const maps = await Promise.all(page.textures.map(async texture => {
       const image=texture.getImage();if(!image)throw Error('Missing image');
-      const { data, info } = await sharp(image).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-      if (info.width !== page.size || info.height !== page.size) throw Error('Atlas dimensions disagree with the descriptor. Convert the original uncompressed export.');
-      return data;
+      const {data, width, height} = await (decodeAtlas ? decodeAtlas(image) : decodeAtlasImage(image));
+      if (width !== page.size || height !== page.size) throw Error('Atlas dimensions disagree with the descriptor. Convert the original uncompressed export.');
+      return Buffer.from(data.buffer, data.byteOffset, data.byteLength);
     }));
     return {size:page.size,maps};
   }));
   return { pages, batches, thumbnail, conversions:[...conversions],normalization:{center:center.toArray(),scale} };
+}
+
+/** @param {Uint8Array} image */
+async function decodeAtlasImage(image) {
+  const {data, info} = await sharp(image).ensureAlpha().raw().toBuffer({resolveWithObject: true});
+  return {data, width: info.width, height: info.height};
 }
 
 /** @param {Page} page */
@@ -131,7 +138,7 @@ async function encode(data, width, height, codec, quality = 100) {
 }
 
 /** @param {Buffer} data @param {number} width @param {number} height */
-async function lossless(data, width, height) {
+export async function lossless(data, width, height) {
   const choices = await Promise.all(/** @type {const} */ (['png','webp']).map(codec => encode(data,width,height,codec)));
   const best = choices.sort((a,b) => a.bytes.length-b.bytes.length)[0];
   const decoded = await sharp(best.bytes).removeAlpha().raw().toBuffer();

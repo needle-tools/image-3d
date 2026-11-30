@@ -7,7 +7,7 @@ import sharp from 'sharp';
 import {withDisplay,packWebp} from './webp-package.mjs';
 import {encodeContainer} from './export.mjs';
 /** Render the poster with the shipped viewer, not a second reconstruction. */
-export async function createImagePackage(input,{poster,thumbnail,runtime='dist/img-3d.js'}={}){
+export async function createImagePackage(input,{poster,thumbnail,runtime='dist/img-3d.js',browserOptions}={}){
  const capture=await withDisplay(input),display=capture.data.display,width=display.effectiveWidth,height=Math.max(1,Math.round(display.height*width/display.width));
  // Native srcset widths must describe both the poster and the capture's detail.
  if(width!==display.width||height!==display.height){
@@ -28,7 +28,7 @@ export async function createImagePackage(input,{poster,thumbnail,runtime='dist/i
   const code=await readFile(runtime),server=createServer((req,res)=>{res.setHeader('Content-Type',req.url==='/runtime.js'?'text/javascript':req.url==='/model.i3d'?'application/octet-stream':'text/html');res.end(req.url==='/runtime.js'?code:req.url==='/model.i3d'?capture.bytes:`<!doctype html><style>img-3d{display:block;width:${width}px;height:${height}px}</style><img-3d src="/model.i3d"></img-3d><script type="module" src="/runtime.js"></script>`);});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
   try{
-   browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:Math.max(width,300),height:Math.max(height,300)},deviceScaleFactor:1});await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>document.querySelector('img-3d')?.data,null,{timeout:15000});
+   browser=await chromium.launch({channel:'chrome',headless:true,...browserOptions});const page=await browser.newPage({viewport:{width:Math.max(width,300),height:Math.max(height,300)},deviceScaleFactor:1});await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>document.querySelector('img-3d')?.data,null,{timeout:15000});
    const url=await page.evaluate(async()=>{const el=document.querySelector('img-3d');await el.draw();return el.canvas.toDataURL();});poster=Buffer.from(url.split(',')[1],'base64');
   }finally{await browser?.close();await new Promise(r=>server.close(r));}
  }
