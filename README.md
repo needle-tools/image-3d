@@ -191,6 +191,8 @@ Add `--poster image.webp` to provide your own poster. Its camera view, framing a
 npm run validate -- output --dense
 ```
 
+To reduce an existing capture's atlas size, run `node tools/downscale.mjs capture.i3d smaller.i3d 512`, then package `smaller.i3d` as WebP. Downscaling filters cutout coverage, transparency and material data, and reconstructs continuous surfaces at the smaller texel centers. Generate each size from the original high-resolution capture to retain the most detail. A fresh capture can still differ because it samples the original mesh and textures again.
+
 ## Try the demo
 
 After installing dependencies, start the demo:
